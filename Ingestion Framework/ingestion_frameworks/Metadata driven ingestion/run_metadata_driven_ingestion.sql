@@ -323,34 +323,13 @@ end;
 $$;
 
 
-call insurance_dev.dbt_mtest.sp_orchstrt_metadata_ingstn('@INSURANCE_DEV.DBT_MTEST.EMPLOYER_STAGE_S3/staging/employers_v4.csv', 'employer','INSURANCE_DEV.DBT_MTEST.CSV_LOADER2','INSURANCE_DEV.DBT_MTEST.CSV_LOADER');
+-- call insurance_dev.dbt_mtest.sp_orchstrt_metadata_ingstn('@INSURANCE_DEV.DBT_MTEST.EMPLOYER_STAGE_S3/staging/employers_v4.csv', 'employer','INSURANCE_DEV.DBT_MTEST.CSV_LOADER2','INSURANCE_DEV.DBT_MTEST.CSV_LOADER');
 
 
-
-delete from insurance_dev.dbt_mtest.employer_metadata_driven_ingest;
-delete from insurance_dev.dbt_mtest.schema_validation_results;
-delete from insurance_dev.dbt_mtest.schema_validation_summary;
-delete  from insurance_dev.dbt_mtest.audit_table;
-
-
-select * from insurance_dev.dbt_mtest.employer_metadata_driven_ingest;
+-- delete from insurance_dev.dbt_mtest.employer_metadata_driven_ingest;
+-- delete from insurance_dev.dbt_mtest.schema_validation_results;
+-- delete from insurance_dev.dbt_mtest.schema_validation_summary;
+-- delete  from insurance_dev.dbt_mtest.audit_table;
+-- delete from insurance_dev.dbt_mtest.ingested_file_registry;
 
 
-select * from insurance_dev.dbt_mtest.audit_table;
-select * from insurance_dev.dbt_mtest.schema_validation_summary
-where batch_id = 'fb573495-2bc5-49ca-83e3-c31179456429';
-
-select * from insurance_dev.dbt_mtest.schema_validation_results
-where batch_id = 'fb573495-2bc5-49ca-83e3-c31179456429';
-
-select * from insurance_dev.dbt_mtest.audit_table
-where batch_id = '29a66453-4a3b-4e49-b57e-b76177047884';
-
-select * from insurance_dev.dbt_mtest.employer_metadata_driven_ingest
-where batch_id = '7f541efe-ad98-4b4e-9d9c-1c23dbe91c45';
-
-
-
-select
-status 
-from insurance_dev.dbt_mtest.ingested_file_registry;
