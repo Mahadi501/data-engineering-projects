@@ -1,7 +1,20 @@
 # Purpose
 The purpose of the documentation is to document the detailed process on how the metadata driven ingestion framework work. What are the key stored procedures used and their working. It also documents the overall flow from incoming file -> file ingested/rejected
 
-## Overall Flow
+
+## Design Architecture
+S3
+↓
+SNS
+↓
+SQS
+↓
+AWS Lambda 
+↓
+Metadriven WorkFlow Initiated
+
+
+## Metadriven WorkFlow
 The main store procedure 'insurance_dev.dbt_mtest.sp_orchstrt_metadata_ingstn' calls the following store procedure to run the ingestion process:
 
 **File Validation || Completed through calling store procedure: insurance_dev.dbt_mtest.file_validator** 
@@ -21,7 +34,6 @@ The main store procedure 'insurance_dev.dbt_mtest.sp_orchstrt_metadata_ingstn' c
 ↓↓
 
 **File ingested or rejected and audit table + relevant downstream table are updated**
-
 
 
 

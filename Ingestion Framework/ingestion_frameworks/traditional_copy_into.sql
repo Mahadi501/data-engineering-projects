@@ -49,6 +49,7 @@ CURRENT_TIMESTAMP() AS LOAD_TIMESTAMP,
 md5(METADATA$FILENAME) AS LOAD_ID
 FROM @INSURANCE_DEV.DBT_MTEST.employer_stage_s3/staging/employers_v1.csv
 )
+
 FILE_FORMAT = (format_name = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER');
 
 --select * from insurance_dev.dbt_mtest.employer_tradional_loading limit 10;
@@ -87,5 +88,4 @@ CURRENT_TIMESTAMP() AS LOAD_TIMESTAMP,
 md5(METADATA$FILENAME) AS LOAD_ID
 FROM @INSURANCE_DEV.DBT_MTEST.employer_stage_s3/staging/employers_v3.csv
 )
-force = true
 FILE_FORMAT = (format_name = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER');

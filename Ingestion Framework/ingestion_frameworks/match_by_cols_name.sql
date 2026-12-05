@@ -17,7 +17,10 @@ comment = 'Table to store data ingested using match by column name approach';
 -- ingest data into the table using match-by-column-name --> successful loading
 copy into insurance_dev.dbt_mtest.employer_match_by_name 
 from @INSURANCE_DEV.DBT_MTEST.employer_stage_s3/staging/employers_v1.csv
-FILE_FORMAT = (format_name = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER2')
+FILE_FORMAT = (
+    FORMAT_NAME = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER2'
+    error_on_column_count_mismatch = FALSE
+)
 match_by_column_name = case_insensitive;
 
 
@@ -27,8 +30,8 @@ COPY INTO INSURANCE_DEV.DBT_MTEST.EMPLOYER_MATCH_BY_NAME
 FROM @INSURANCE_DEV.DBT_MTEST.EMPLOYER_STAGE_S3/staging/employers_v2.csv
 FILE_FORMAT = (
     FORMAT_NAME = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER2'
+    error_on_column_count_mismatch = FALSE
 )
-force = true
 MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
 
 
@@ -39,5 +42,7 @@ FROM @INSURANCE_DEV.DBT_MTEST.EMPLOYER_STAGE_S3/staging/employers_v1_reordered.c
 FILE_FORMAT = (
     FORMAT_NAME = 'INSURANCE_DEV.DBT_MTEST.CSV_LOADER2'
 )
-force = true
 MATCH_BY_COLUMN_NAME = CASE_INSENSITIVE;
+
+
+-- select *  from insurance_dev.dbt_mtest.employer_match_by_name;
