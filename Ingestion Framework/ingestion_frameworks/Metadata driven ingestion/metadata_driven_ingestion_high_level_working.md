@@ -56,7 +56,7 @@ Wrapping up the column level results to a file level tells the framework, what n
  - **Step 6: Log what files have been loaded:** Its important to know what files have already been ingested into the downstream table. If a file is already ingested then, the file ingestion process will immediately skip the ingestion. The file registry table is only updated when a file is loaded into a downstream table. Incase the file ingestion failed or the file was rejected, the file can be reingested. Although snowflake stage keep a track on what file has laready been loaded into a downstream table and does not ingest it again in case the condition force = true has not been set but this second check helps prevent running of other checks such as schema validation, schema classification etc. Conclusion, file loaded already, skip the file, do not create a new batch_id for this file. Every time the main sp runs, the very first step is to check if the file has been already ingested. 
 
 
-   ![Loaded File Log Table: ]](images/loaded_file_registry_table.png)  
+   ![Loaded File Log Table: ](images/loaded_file_registry_table.png)  
     
    
   
