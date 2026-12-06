@@ -10,7 +10,7 @@ This document explains how the metadata-driven ingestion framework processes wor
 
 - **Current Schema Format for Employer Data Ingestion:** The underlying employer table expects the incoming file to match the schema format version 4 to be ingested correctly into the table.
 
-![Current Schema Version](images/current_schema_format.png)
+!(images/current_schema_format.png)
   
 
   
