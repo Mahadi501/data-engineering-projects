@@ -1,0 +1,8 @@
+# File-Handling
+pandas == 2.3.3
+
+# Data Serialization and Parquet
+pyarrow == 25.0.1
+
+# Testing Framework
+pytest == 9.2.0
