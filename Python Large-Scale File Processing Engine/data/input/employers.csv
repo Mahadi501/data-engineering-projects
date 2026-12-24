@@ -1,0 +1,11 @@
+employer_id,abn,employer_name,industry,region,premium_segment,employee_count,effective_date,last_updated_date
+E001,ABN00000000001,Employer 1,Manufacturing,Regional,Large,1728,2024-01-01,2025-01-01
+E002,ABN00000000002,Employer 2,Manufacturing,Metro,Medium,747,2024-01-01,2025-01-01
+E003,ABN00000000003,Employer 3,Healthcare,Regional,Large,1938,2024-01-01,2025-01-01
+E004,ABN00000000004,Employer 4,Construction,Metro,Large,1513,2024-01-01,2025-01-01
+E005,ABN00000000005,Employer 5,Healthcare,Metro,Medium,797,2024-01-01,2025-01-01
+E006,ABN00000000006,Employer 6,Manufacturing,Metro,Large,684,2024-01-01,2025-01-01
+E007,ABN00000000007,Employer 7,Construction,Metro,Small,1668,2024-01-01,2025-01-01
+E008,ABN00000000008,Employer 8,Manufacturing,Regional,Medium,155,2024-01-01,2025-01-01
+E009,ABN00000000009,Employer 9,Healthcare,Regional,Small,1362,2024-01-01,2025-01-01
+

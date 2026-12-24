@@ -1,0 +1,12 @@
+claim_id,claim_number,worker_id,employer_id,injury_code,injury_date,lodgement_date,claim_status,claim_type,claim_liability_status,claim_manager,created_timestamp,updated_timestamp
+C0001,CLM000001,W007,E018,INJ010,2025-01-24,2025-01-26,Pending,Medical,Under Review,Manager 1,2025-01-24,2025-01-29
+C0002,CLM000002,W074,E010,INJ016,2025-01-07,2025-01-09,Closed,Time Loss,Under Review,Manager 2,2025-01-07,2025-01-12
+C0003,CLM000003,W033,E028,INJ016,2025-01-27,2025-01-29,Open,Medical,Under Review,Manager 4,2025-01-27,2025-02-01
+C0004,CLM000004,W074,E021,INJ002,2025-02-07,2025-02-09,Open,Medical,Under Review,Manager 1,2025-02-07,2025-02-12
+C0005,CLM000005,W016,E018,INJ014,2025-05-08,2025-05-10,Pending,Medical,Under Review,Manager 4,2025-05-08,2025-05-13
+C0006,CLM000006,W039,E028,INJ019,2025-08-15,2025-08-17,Closed,Time Loss,Accepted,Manager 5,2025-08-15,2025-08-20
+C0007,CLM000007,W098,E007,INJ007,2025-02-20,2025-02-22,Closed,Medical,Accepted,Manager 2,2025-02-20,2025-02-25
+C0008,CLM000008,W071,E003,INJ006,2025-03-30,2025-04-01,Open,Time Loss,Under Review,Manager 5,2025-03-30,2025-04-04
+C0009,CLM000009,W038,E002,INJ008,2025-08-29,2025-08-31,Closed,Time Loss,Under Review,Manager 1,2025-08-29,2025-09-03
+C0010,CLM000010,W034,E026,INJ019,2025-04-30,2025-05-02,Pending,Medical,Under Review,Manager 1,2025-04-30,2025-05-05
+

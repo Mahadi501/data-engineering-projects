@@ -1,0 +1,107 @@
+
+[
+  {
+    "policy_id": "POL-1001",
+    "employer_id": "EMP-001",
+    "employer_name": "Melbourne Manufacturing Pty Ltd",
+    "policy_type": "Workers Compensation",
+    "industry": "Manufacturing",
+    "annual_premium": 12500.50,
+    "employee_count": 85,
+    "effective_date": "2026-01-01",
+    "expiry_date": "2026-12-31",
+    "status": "Active",
+    "state": "VIC"
+  },
+  {
+    "policy_id": "POL-1002",
+    "employer_id": "EMP-002",
+    "employer_name": "Southern Cross Logistics",
+    "policy_type": "Workers Compensation",
+    "industry": "Transport and Logistics",
+    "annual_premium": 18750.00,
+    "employee_count": 120,
+    "effective_date": "2026-03-01",
+    "expiry_date": "2027-02-28",
+    "status": "Active",
+    "state": "VIC"
+  },
+  {
+    "policy_id": "POL-1003",
+    "employer_id": "EMP-003",
+    "employer_name": "Bright Future Construction",
+    "policy_type": "Public Liability",
+    "industry": "Construction",
+    "annual_premium": 22300.75,
+    "employee_count": 65,
+    "effective_date": "2025-07-01",
+    "expiry_date": "2026-06-30",
+    "status": "Expired",
+    "state": "NSW"
+  },
+  {
+    "policy_id": "POL-1004",
+    "employer_id": "EMP-004",
+    "employer_name": "Green Valley Agriculture",
+    "policy_type": "Workers Compensation",
+    "industry": "Agriculture",
+    "annual_premium": 9800.00,
+    "employee_count": 42,
+    "effective_date": "2026-04-01",
+    "expiry_date": "2027-03-31",
+    "status": "Active",
+    "state": "QLD"
+  },
+  {
+    "policy_id": "POL-1005",
+    "employer_id": "EMP-005",
+    "employer_name": "Tech Solutions Australia",
+    "policy_type": "Professional Indemnity",
+    "industry": "Information Technology",
+    "annual_premium": 7500.25,
+    "employee_count": 35,
+    "effective_date": "2026-01-15",
+    "expiry_date": "2027-01-14",
+    "status": "Active",
+    "state": "VIC"
+  },
+  {
+    "policy_id": "POL-1006",
+    "employer_id": "EMP-006",
+    "employer_name": "Coastal Healthcare Services",
+    "policy_type": "Workers Compensation",
+    "industry": "Healthcare",
+    "annual_premium": 16400.00,
+    "employee_count": 95,
+    "effective_date": "2025-10-01",
+    "expiry_date": "2026-09-30",
+    "status": "Expired",
+    "state": "SA"
+  },
+  {
+    "policy_id": "POL-1007",
+    "employer_id": "EMP-007",
+    "employer_name": "Urban Retail Group",
+    "policy_type": "Workers Compensation",
+    "industry": "Retail",
+    "annual_premium": 11250.80,
+    "employee_count": 58,
+    "effective_date": "2026-06-01",
+    "expiry_date": "2027-05-31",
+    "status": "Active",
+    "state": "NSW"
+  },
+  {
+    "policy_id": "POL-1008",
+    "employer_id": "EMP-008",
+    "employer_name": "Pacific Engineering Services",
+    "policy_type": "Public Liability",
+    "industry": "Engineering",
+    "annual_premium": 19800.00,
+    "employee_count": 110,
+    "effective_date": "2026-02-01",
+    "expiry_date": "2027-01-31",
+    "status": "Pending",
+    "state": "VIC"
+  }
+]
