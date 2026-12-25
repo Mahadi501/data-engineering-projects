@@ -1,6 +1,0 @@
-COMPLETE_PATH,FILE_NAME,FILE_EXTENSION,FILE_SIZE,CREATION_DT,LAST_MODIFIED_DT
-/Users/mahadi501/Desktop/GitHub Repository/data-engineering-projects/Python Large-Scale File Processing Engine/data/input/employers.csv,employers.csv,.csv,867,2026-12-14 18:27:52.317118,2026-12-20 11:56:24.782335
-/Users/mahadi501/Desktop/GitHub Repository/data-engineering-projects/Python Large-Scale File Processing Engine/data/input/policies.json,policies.json,.json,2918,2026-12-20 12:00:28.580300,2026-12-20 12:00:28.580478
-/Users/mahadi501/Desktop/GitHub Repository/data-engineering-projects/Python Large-Scale File Processing Engine/data/input/transaction.txt,transaction.txt,.txt,676,2026-12-20 12:04:28.478328,2026-12-20 12:04:28.478471
-/Users/mahadi501/Desktop/GitHub Repository/data-engineering-projects/Python Large-Scale File Processing Engine/data/input/claims.csv,claims.csv,.csv,1328,2026-09-15 08:31:00,2026-12-20 11:58:17.841027
-/Users/mahadi501/Desktop/GitHub Repository/data-engineering-projects/Python Large-Scale File Processing Engine/data/input/payments.parquet,payments.parquet,.parquet,5506,2026-12-20 12:02:53.249483,2026-12-20 12:02:53.253311
