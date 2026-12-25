@@ -3,7 +3,7 @@ from datetime import datetime
 import csv
 import os
 project_directory = Path(__file__).resolve().parent
-data_directory = project_directory / "data" / "rejected"
+data_directory = project_directory / "data" / "input"
 process_log_file = project_directory / "data" / "output" / "process_log.csv"
 file_inventory_file = project_directory / "data" / "output" / "file_inventory.csv"
 
@@ -24,7 +24,7 @@ def create_file_inventory(data_directory):
         inv_writer = csv.writer(csvfile)
         log_writer = csv.writer(logfile)
         inv_writer.writerow(["COMPLETE_PATH", "FILE_NAME", "FILE_EXTENSION", "FILE_SIZE", "CREATION_DT", "LAST_MODIFIED_DT"])
-        log_writer.writerow(["FILE_NAME", "STATUS"])    
+        log_writer.writerow(["FILE_NAME", "STATUS","ERROR_MESSAGE"])    
 
         for file_path in data_directory.iterdir():
             if not file_path.is_file():
@@ -43,7 +43,7 @@ def create_file_inventory(data_directory):
                 log_writer.writerow([file_path.name,'Success'])  
 
             except Exception as e:
-                log_writer.writerow([file_path.name,'Failed'])
+                log_writer.writerow([file_path.name,'Failed', str(e)])
                 continue  # Skip this file and continue with the next one
     
             
