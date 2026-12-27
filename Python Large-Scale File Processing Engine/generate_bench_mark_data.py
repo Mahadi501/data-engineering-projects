@@ -19,3 +19,4 @@ for iter in range(1000):
         writer.writerow(["Sam", "Doe", 56, 43.324, "23/12/2014"])
 
 print("Benchmark data generation completed.")        
+

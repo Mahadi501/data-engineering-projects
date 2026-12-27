@@ -7,7 +7,7 @@ import tracemalloc
 
 
 project_directory = Path(__file__).resolve().parent
-data_directory = project_directory / "data" / "input"
+data_directory = project_directory / "data" / "benchmark_input"
 process_log_file = project_directory / "data" / "output" / "process_log.csv"
 file_inventory_file = project_directory / "data" / "output" / "file_inventory.csv"
 performance_results_file = project_directory / "data" / "output" / "performance_results.csv"
