@@ -33,3 +33,9 @@ dist/
 
 # Benchmark Data
 data/benchmark_input/
+
+# Large CSV Data
+data/input/large_file.csv
+data/output/read_large_csv_results.csv
+data/output/error_log.csv
+
