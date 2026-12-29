@@ -24,23 +24,24 @@ def pandas_file_read_in_chunks(file_path,chunk_size):
 
     return total_claims,total_claim_amount,average_claim_amount,claims_statuses
 
-chunk_sizes = [10000,1000,200,100,20,10]
+chunk_sizes = [50000,100000,250000]
 # Finding the optimal chunk size while keeping performance still high
 with open(root_directory / "data" / "output" / "pd_read_large_csv_benchmark_results.csv","w",encoding='utf-8') as result_file:
         csv_writer = csv.writer(result_file)
         csv_writer.writerow(["Chunk_Size","Excution_Time_seconds","Peak_Memory_Usage_KiB"])
         for chunk_size in chunk_sizes:
-            start_time = time.perf_counter()
-            tracemalloc.start() 
-            total_claims, total_claim_amount, average_claim_amount, claims_per_status  = pandas_file_read_in_chunks(file_path,chunk_size)
-            _,peak = tracemalloc.get_traced_memory()
-            total_approved_claims = claims_per_status.get('Approved', 0)
-            total_rejected_claims =  claims_per_status.get('Rejected', 0)  
-            peak_memory_kib = peak / 1024  # Convert peak memory usage to kilobytes
-            end_time = time.perf_counter()
-            execution_time = end_time - start_time
-            tracemalloc.stop()  # Stop tracking memory allocations
-            csv_writer.writerow([chunk_size,execution_time,peak_memory_kib])
+            for iter in range(3):
+                start_time = time.perf_counter()
+                tracemalloc.start() 
+                total_claims, total_claim_amount, average_claim_amount, claims_per_status  = pandas_file_read_in_chunks(file_path,chunk_size)
+                _,peak = tracemalloc.get_traced_memory()
+                total_approved_claims = claims_per_status.get('Approved', 0)
+                total_rejected_claims =  claims_per_status.get('Rejected', 0)  
+                peak_memory_kib = peak / 1024  # Convert peak memory usage to kilobytes
+                end_time = time.perf_counter()
+                execution_time = end_time - start_time
+                tracemalloc.stop()  # Stop tracking memory allocations
+                csv_writer.writerow([iter,chunk_size,execution_time,peak_memory_kib])
 
 
              
