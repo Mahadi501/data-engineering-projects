@@ -21,8 +21,8 @@ def read_large_csv(file_path):
         int: number of claims per status
     """
     total_claims = 0
-    total_claim_amount = 0.0
-    average_claim_amount = 0.0
+    total_claim_amount = 0
+    average_claim_amount = 0
     claims_per_status = {}
 
 

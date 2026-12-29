@@ -24,7 +24,7 @@ def pandas_file_read_in_chunks(file_path,chunk_size):
 
     return total_claims,total_claim_amount,average_claim_amount,claims_statuses
 
-chunk_sizes = [50000,100000,250000]
+chunk_sizes = [50000,100000,200000]
 # Finding the optimal chunk size while keeping performance still high
 with open(root_directory / "data" / "output" / "pd_read_large_csv_benchmark_results.csv","w",encoding='utf-8') as result_file:
         csv_writer = csv.writer(result_file)
