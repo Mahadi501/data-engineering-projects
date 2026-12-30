@@ -4,6 +4,7 @@ from pathlib import Path
 import time
 import tracemalloc
 import os
+import pandas as pd
 
 root_directory = Path(__file__).parent.parent.resolve()
 input_file_path = root_directory / "data" / "input" / "large_file.csv"
@@ -51,5 +52,6 @@ tracemalloc.stop()
 execution_time = end_time - start_time
 print(f"Execution Time: {execution_time:.6f} seconds")
 print(f"Peak Memory Usage:{peak/1024} KiB")
+
 
 
