@@ -6,7 +6,7 @@ from decimal import Decimal
 import numpy as np
 import csv
 
-root_directory = Path(__file__).parent.resolve()
+root_directory = Path(__file__).parent.parent.resolve()
 file_path = root_directory / "data" / "input" / "large_file.csv"
 
 def pandas_file_read_in_chunks(file_path,chunk_size):

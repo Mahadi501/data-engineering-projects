@@ -4,7 +4,7 @@ import tracemalloc
 from pathlib import Path
 from decimal import Decimal
 
-root_directory = Path(__file__).resolve().parent
+root_directory = Path(__file__).parent.parent.resolve()
 large_file_location = root_directory / "data" / "input" / "large_file.csv"
 error_log_file = root_directory / "data" / "output" / "error_log.csv"
 

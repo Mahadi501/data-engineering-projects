@@ -6,7 +6,7 @@ import time
 import tracemalloc
 
 
-project_directory = Path(__file__).resolve().parent
+project_directory = Path(__file__).parent.parent.resolve()
 data_directory = project_directory / "data" / "input"
 process_log_file = project_directory / "data" / "output" / "process_log.csv"
 file_inventory_file = project_directory / "data" / "output" / "file_inventory.csv"

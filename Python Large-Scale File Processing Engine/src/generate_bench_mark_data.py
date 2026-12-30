@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-parent_directory = Path(__file__).resolve().parent
+parent_directory = Path(__file__).parent.parent.resolve()
 data_directory = parent_directory / "data" / "benchmark_input"
 
 for iter in range(1000):

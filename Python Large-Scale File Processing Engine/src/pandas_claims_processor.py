@@ -8,7 +8,7 @@ import csv
 
 
 
-root_directory = Path(__file__).parent.resolve()
+root_directory = Path(__file__).parent.parent.resolve()
 large_csv_file = root_directory / "data" / "input" / "large_file.csv"
 
 def pandas_read_large_file(file_path):
