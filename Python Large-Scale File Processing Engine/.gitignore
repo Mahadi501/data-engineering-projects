@@ -41,4 +41,5 @@ data/output/pd_read_large_csv_results.csv
 data/output/error_log.csv
 data/output/output.jsonl
 data/output/outfile_completed.jsonl
+data/output/large_file.parquet
 
