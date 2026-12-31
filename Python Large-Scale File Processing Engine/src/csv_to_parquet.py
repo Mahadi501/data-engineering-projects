@@ -44,12 +44,12 @@ def csv_to_parquet_convertor(input_file_path,output_file_path,output_path_comple
                         rows_processed += batch.num_rows
                         # print(f"Batch Number {i} and rows written are: {batch.num_rows}")
                         writer.write_batch(batch)
-                except Exception(ValueError,KeyError,TypeError) as recordlevelerror:    
+                except (ValueError,KeyError,TypeError) as recordlevelerror:    
                     print(f"Failed because of Exception: {recordlevelerror}") 
 
-        os.replace(output_file_path,output_path_complete)     
-        parquet_metadata = pq.read_metadata(output_path_complete)
-        print(f"Total Row Count: {parquet_metadata.num_rows}")       
+            os.replace(output_file_path,output_path_complete)     
+            parquet_metadata = pq.read_metadata(output_path_complete)
+            print(f"Total Row Count: {parquet_metadata.num_rows}")       
 
 # Quick check to see how to read in batches 
 def read_parquet_file(input_file_path):
@@ -77,6 +77,7 @@ end_time = time.perf_counter()
 execution_time = end_time - start_time
 print(f"Execution time for reading Parquet File: {execution_time:.4f}")
 print(f"Peak Memory in KIb for reading Parquet File: {peak/1024}")
+tracemalloc.stop()
 
 
 start_time = time.perf_counter()
@@ -87,6 +88,7 @@ end_time = time.perf_counter()
 execution_time = end_time - start_time
 print(f"Execution time for reading csv File: {execution_time:.4f}")
 print(f"Peak Memory in KIb for reading csv File: {peak/1024}")
+tracemalloc.stop()
 
 
 # csv_to_parquet_convertor(file_path,output_path,output_path_complete,schema)
