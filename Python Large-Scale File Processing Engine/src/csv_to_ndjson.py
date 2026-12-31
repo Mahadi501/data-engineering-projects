@@ -15,13 +15,13 @@ error_file_path = root_directory / "data" / "output" / "json_conversation_error.
 
 def csv_to_ndjson_convertor(input_file_path,output_path,error_file_path):
     if not input_file_path.exists():
-        print(f"The location does not exists: {input_file_path}") 
+        raise FileNotFoundError
 
     elif not input_file_path.is_file():
-        print(f"The location is not a file: {input_file_path}")
+        raise IsADirectoryError
 
     elif  (input_file_path.stat().st_size) == 0:
-        print(f"Empty File: {input_file_path}") 
+        raise ValueError 
 
     else: 
         row_counter = 0
