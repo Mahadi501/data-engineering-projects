@@ -26,12 +26,13 @@ schema = pa.schema([
 def csv_to_parquet_convertor(input_file_path,output_file_path,output_path_complete,schema):
     rows_processed = 0
     if not input_file_path.exists():
-        print(f"File Path does not exists: {input_file_path}")
+        raise FileNotFoundError
+    
     elif not input_file_path.is_file():
-        print(f"File path is not a file: {input_file_path}") 
+        raise IsADirectoryError
 
     elif (input_file_path.stat().st_size)  == 0:
-        print(f"Empty File: {input_file_path}") 
+        raise ValueError
 
     else: 
         # read the csv file using pyarrow
@@ -47,11 +48,15 @@ def csv_to_parquet_convertor(input_file_path,output_file_path,output_path_comple
                 except (ValueError,KeyError,TypeError) as recordlevelerror:    
                     print(f"Failed because of Exception: {recordlevelerror}") 
                     raise
-        
+            parquet_metadata = pq.read_metadata(output_file_path)
             if  rows_processed ==  (parquet_metadata.num_rows):         
-                parquet_metadata = pq.read_metadata(output_path_complete)
                 os.replace(output_file_path,output_path_complete)
-                return parquet_metadata.num_rows  
+                return parquet_metadata.num_rows
+            else: 
+                raise ValueError(
+                    f"Row Mismatch: Expected {rows_processed},"
+                    f"Found {parquet_metadata.num_rows}"
+                )  
 
 
 # Quick check to see how to read in batches 
