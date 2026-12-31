@@ -42,4 +42,5 @@ data/output/error_log.csv
 data/output/output.jsonl
 data/output/outfile_completed.jsonl
 data/output/large_file.parquet
+data/output/large_file_complete.parquet
 
