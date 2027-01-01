@@ -68,21 +68,21 @@ def gzipfile_decompression(input_file_path,output_file_partial,output_file_compl
         raise ValueError
 
     else: 
-        with gzip.open(input_file_path,mode = 'rb') as input:
-            with open(output_file_partial,mode= 'wb') as output:
-                try:
+        try:
+            with gzip.open(input_file_path,mode = 'rb') as input:
+                with open(output_file_partial,mode= 'wb') as output:
+
                     shutil.copyfileobj(input,output,length = chunk_size)
-                except(UnicodeDecodeError,EOFError,gzip.BadGzipFile,OSError) as e: 
-                    raise e
-                
-                    
+
             decompressed_file_hash =  calculate_sha256(output_file_partial)
-            if output_file_partial == expected_hash:
+            if decompressed_file_hash == expected_hash:
                 os.replace(output_file_partial,output_file_complete)
             else: 
-                ValueError(f"Failed - Decompression Hash {decompressed_file_hash}", 
-                           f"Original File has: {expected_hash}")  
-
+                raise ValueError(f"Failed - Decompression Hash {decompressed_file_hash}," 
+                        f"Original File has: {expected_hash}")  
+        finally: 
+            if os.path.exists(output_file_partial):
+                os.remove(output_file_partial)
 
 # Compression Statisics
 # start_time = time.perf_counter()
