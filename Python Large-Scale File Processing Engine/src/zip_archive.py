@@ -7,6 +7,7 @@ import hashlib
 import os
 import shutil
 import json
+import tempfile
 
 root_directory = Path(__file__).parent.parent.resolve()
 file_directory = root_directory / "data" / "input"
@@ -87,29 +88,39 @@ def unzip_file(input_zip_file,unzip_location):
             
             else: 
                 file_list = [name for name in myzip.namelist() if not name.endswith("/")]
+
+                if "manifest.json" not in file_list:
+                    raise ValueError("Missing manifest.json in zip archive")
+
                 try:
-                    for file in file_list:
-                        myzip.extract(file,unzip_location)
+                    with tempfile.TemporaryDirectory() as temp_dir:
+                        temp_path = Path(temp_dir)
+                        for file in file_list:
+                            myzip.extract(file,temp_path)
 
+                        for unzipped_file in temp_path.rglob("*"):
 
-                    for unzipped_file in unzip_location.rglob("*"):
+                            if not unzipped_file.is_file():
+                                pass
 
-                        if not unzipped_file.is_file():
-                            pass
+                            elif unzipped_file.name.lower() == "manifest.json":
+                                with open(unzipped_file,mode="r") as reader:
+                                    check_sum_manifest = json.load(reader)
 
-                        elif unzipped_file.suffix.lower() == ".json":
-                            with open(unzipped_file,mode="r") as reader:
-                                check_sum_manifest = json.load(reader)
+                            else:
+                                files_unzipped_manifest[unzipped_file.name] = calculate_sha256(unzipped_file)
+                    
+                        if  files_unzipped_manifest ==  check_sum_manifest:
 
-                        else:
-                            files_unzipped_manifest[unzipped_file.name] = calculate_sha256(unzipped_file)
-                 
-                    if  files_unzipped_manifest !=  check_sum_manifest:
-                        raise 
+                            unzip_location.mkdir(parents = True, exist_ok = True)
 
-                except Exception: 
-                    shutil.rmtree(unzip_location,ignore_errors=True)
-                    raise
+                            for item in temp_path.iterdir():
+                                shutil.move(item,unzip_location/item.name) 
+                        else: 
+                            raise ValueError("SHA-256 verification failed - extracted file do not match manifest.json file")    
+ 
+                except Exception as e: 
+                    raise ValueError(e)
 
 unzip_file(output_file_complete,unzip_location)                
 
