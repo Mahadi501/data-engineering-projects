@@ -9,6 +9,7 @@ import hashlib
 
 root_folder = Path(__file__).parent.parent.resolve()
 file_path = root_folder / "data" / "input" / "large_file.csv"
+incorrect_file_path = root_folder / "data" / "input" / "claims.csv"
 output_file_partial = root_folder / "data" / "output" / "large_csv_compressed_partial.csv.gz"
 output_file_complete = root_folder / "data" / "output" / "large_csv_compressed_complete.csv.gz" 
 chunk_size = 1024 * 1024
@@ -100,7 +101,7 @@ def gzipfile_decompression(input_file_path,output_file_partial,output_file_compl
 # print(f"Peak Memory in KiB: {peak /1024}")
 
 
-expected_hash = calculate_sha256(file_path)
+expected_hash = calculate_sha256(incorrect_file_path)
 #Decompression Statistics
 start_time = time.perf_counter()
 tracemalloc.start()
