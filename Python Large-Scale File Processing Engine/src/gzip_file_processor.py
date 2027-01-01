@@ -53,8 +53,9 @@ def gzipfile_compression(input_file_path,output_file_partial,output_file_complet
                     f"Total Bytes Compressed {total_bytes_read}"
                 )     
 
-        except (ValueError,TypeError,KeyError) as e:
-            raise e      
+        finally:
+            if os.path.exists(output_file_partial):
+                os.remove(output_file_partial)     
 
 def gzipfile_decompression(input_file_path,output_file_partial,output_file_complete,chunk_size,expected_hash):
 
