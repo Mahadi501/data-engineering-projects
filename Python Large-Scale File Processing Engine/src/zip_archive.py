@@ -6,11 +6,13 @@ import tracemalloc
 import hashlib
 import os
 import shutil
+import json
 
 root_directory = Path(__file__).parent.parent.resolve()
 file_directory = root_directory / "data" / "input"
 output_file_complete = root_directory / "data" / "output" / "csv_archive.zip"
 unzip_location = root_directory / "data" / "output" / "cmplt_unzip_files"
+manifest_json_file = file_directory / "manifest.json"
 
 
 import os
@@ -48,19 +50,27 @@ def create_zip_archive(input_directory_list, output_file_complete):
         raise
        
 
-
 file_path_list = [file_directory / "claims.csv",file_directory / "employers.csv"]
-compressed_filesize = create_zip_archive(file_path_list,output_file_complete)
-print(f"Zipped file compressed size: {compressed_filesize}")
-
 # creating sha-256 hash manifest for the input files
 check_sum_manifest = {}
 for file in file_path_list:
     check_sum_manifest[file.name] = calculate_sha256(file)
 
+# creating hash manifest file
+with open(manifest_json_file,mode = "w") as json_writer:
+    json_writer.write(json.dumps(check_sum_manifest))
+
+# Added manifest file into the list of files to be zipped
+file_path_list.append(file_directory / "manifest.json")
+    
+
+
+compressed_filesize = create_zip_archive(file_path_list,output_file_complete)
+print(f"Zipped file compressed size: {compressed_filesize}")
+
 
 # Function to unzip a zipped file, validates before unzipping using hash check and CRC(using testzip) checks
-def unzip_file(input_zip_file,unzip_location,check_sum_manifest):
+def unzip_file(input_zip_file,unzip_location):
     if not input_zip_file.exists():
         raise FileNotFoundError
     
@@ -83,11 +93,17 @@ def unzip_file(input_zip_file,unzip_location,check_sum_manifest):
 
 
                     for unzipped_file in unzip_location.rglob("*"):
+
                         if not unzipped_file.is_file():
                             pass
+
+                        elif unzipped_file.suffix.lower() == ".json":
+                            with open(unzipped_file,mode="r") as reader:
+                                check_sum_manifest = json.load(reader)
+
                         else:
                             files_unzipped_manifest[unzipped_file.name] = calculate_sha256(unzipped_file)
-
+                 
                     if  files_unzipped_manifest !=  check_sum_manifest:
                         raise 
 
@@ -95,7 +111,7 @@ def unzip_file(input_zip_file,unzip_location,check_sum_manifest):
                     shutil.rmtree(unzip_location,ignore_errors=True)
                     raise
 
-unzip_file(output_file_complete,unzip_location,check_sum_manifest)                
+unzip_file(output_file_complete,unzip_location)                
 
 
 
