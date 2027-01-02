@@ -9,6 +9,7 @@ import shutil
 import json
 import tempfile
 from datetime import datetime
+from pathlib import PurePosixPath
 
 root_directory = Path(__file__).parent.parent.resolve()
 file_directory = root_directory / "data" / "input"
@@ -86,17 +87,38 @@ def unzip_file(input_zip_file,batch_destination,max_allowed_unzip,max_compressio
     else: 
         with zipfile.ZipFile(input_zip_file,mode= 'r') as myzip:
             files_unzipped_manifest = {}
-            test_zip = myzip.testzip()
+            
 
             entries = [info for info in myzip.infolist() if not info.is_dir()]
+            total_uncompressed_size = sum([info.file_size for info in entries])
+
+            if total_uncompressed_size > max_allowed_unzip * 2:
+                raise ValueError(f"Memory Limit Exceeded!- {total_uncompressed_size}")            
 
             for info in entries:
 
                 if info.file_size > max_allowed_unzip:
                     raise ValueError("Exceeded Allowed Unzip File Size")
+                
                 if info.compress_size > 0 and (info.file_size / info.compress_size) > max_compression_ratio:
                     raise ValueError(f"Suspicious Compression on {info.filename}")
+            
 
+                if (info.file_size > 0 and info.compress_size == 0):
+                    raise ValueError(f"Invalid compressed Size - {info.filename}")
+
+                archive_path = PurePosixPath(info.filename)
+                if archive_path.is_absolute():
+                    raise ValueError(f"Not an absolute path - {archive_path}")
+                
+                if "\\" in info.filename:
+                    raise ValueError(f"Invalid path - {info.filename}") 
+                
+                if ".." in archive_path.parts:
+                    raise ValueError(f"Zip Slip detected - {info.filename}") 
+
+                
+            test_zip = myzip.testzip()
             if test_zip is not None:
                 raise zipfile.BadZipFile(f"Corrupted File in Archive {test_zip}")
             
