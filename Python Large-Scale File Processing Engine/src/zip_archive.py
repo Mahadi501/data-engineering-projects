@@ -91,6 +91,10 @@ def unzip_file(input_zip_file,batch_destination,max_allowed_unzip,max_compressio
 
             entries = [info for info in myzip.infolist() if not info.is_dir()]
             total_uncompressed_size = sum([info.file_size for info in entries])
+            file_list = [info.filename for info in entries] 
+
+            if len(file_list) != len(set(file_list)):
+                raise ValueError(f"Duplicate File names detected")
 
             if total_uncompressed_size > max_allowed_unzip * 2:
                 raise ValueError(f"Memory Limit Exceeded!- {total_uncompressed_size}")            
@@ -109,7 +113,7 @@ def unzip_file(input_zip_file,batch_destination,max_allowed_unzip,max_compressio
 
                 archive_path = PurePosixPath(info.filename)
                 if archive_path.is_absolute():
-                    raise ValueError(f"Not an absolute path - {archive_path}")
+                    raise ValueError(f"Absolute path not allowed- {archive_path}")
                 
                 if "\\" in info.filename:
                     raise ValueError(f"Invalid path - {info.filename}") 
@@ -122,7 +126,6 @@ def unzip_file(input_zip_file,batch_destination,max_allowed_unzip,max_compressio
             if test_zip is not None:
                 raise zipfile.BadZipFile(f"Corrupted File in Archive {test_zip}")
             
-            file_list = [info.filename for info in entries]
 
             if "manifest.json" not in file_list:
                 raise ValueError("Missing manifest.json in zip archive")
