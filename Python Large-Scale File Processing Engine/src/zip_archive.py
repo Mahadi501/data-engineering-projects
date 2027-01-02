@@ -17,6 +17,8 @@ batch_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 unzip_location = root_directory / "data" / "output" / "cmplt_unzip_files"
 batch_destination = unzip_location / f"batch_{batch_id}"
 manifest_json_file = file_directory / "manifest.json"
+max_allowed_unzip = 500 * 1024 * 1024
+max_compression_ratio = 100.0 
 
 
 import os
@@ -74,7 +76,7 @@ print(f"Zipped file compressed size: {compressed_filesize}")
 
 
 # Function to unzip a zipped file, validates before unzipping using hash check and CRC(using testzip) checks
-def unzip_file(input_zip_file,batch_destination):
+def unzip_file(input_zip_file,batch_destination,max_allowed_unzip,max_compression_ratio):
     if not input_zip_file.exists():
         raise FileNotFoundError
     
@@ -86,13 +88,24 @@ def unzip_file(input_zip_file,batch_destination):
             files_unzipped_manifest = {}
             test_zip = myzip.testzip()
 
+            entries = [info for info in myzip.infolist() if not info.is_dir()]
+
+            for info in entries:
+
+                if info.file_size > max_allowed_unzip:
+                    raise ValueError("Exceeded Allowed Unzip File Size")
+                if info.compress_size > 0 and (info.file_size / info.compress_size) > max_compression_ratio:
+                    raise ValueError(f"Suspicious Compression on {info.filename}")
+
             if test_zip is not None:
                 raise zipfile.BadZipFile(f"Corrupted File in Archive {test_zip}")
             
-            file_list = [name for name in myzip.namelist() if not name.endswith("/")]
+            file_list = [info.filename for info in entries]
 
             if "manifest.json" not in file_list:
                 raise ValueError("Missing manifest.json in zip archive")
+
+            
 
             batch_destination.parent.mkdir(parents = True,exist_ok = True)
             with tempfile.TemporaryDirectory(dir = batch_destination.parent) as temp_dir:
@@ -113,13 +126,16 @@ def unzip_file(input_zip_file,batch_destination):
                         files_unzipped_manifest[unzipped_file.name] = calculate_sha256(unzipped_file)
             
                 if  files_unzipped_manifest ==  check_sum_manifest:
-                    temp_path.rename(batch_destination)
+                    if not batch_destination.exists():
+                        temp_path.rename(batch_destination)
+                    else: 
+                        raise FileExistsError(f"Batch Already Exists: {batch_destination}")    
 
                 else: 
                     raise ValueError("SHA-256 verification failed - extracted file do not match manifest.json file")    
 
 
-unzip_file(output_file_complete,batch_destination)                
+unzip_file(output_file_complete,batch_destination,max_allowed_unzip,max_compression_ratio)                
 
 
 
